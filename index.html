@@ -2613,8 +2613,8 @@
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI SEBELUM UPLOAD KE GITHUB) ================= */
     const SUPABASE_CONFIG = {
-      url: 'https://zwtcdvtoxujnvdmvxglj.supabase.co',      // Ganti dengan Project URL Supabase Anda
-      anonKey: 'sb_publishable_1shNUh6gKXb7V56ji8mfbg_BMo3rU_0',       // Ganti dengan anon public key Supabase Anda
+      url: 'https://vbzalymsbcwwirfsgozc.supabase.co',      // Ganti dengan Project URL Supabase Anda
+      anonKey: 'sb_publishable_yUY4EH6J1L1_51FjymDCCA_KIp4LEP0',       // Ganti dengan anon public key Supabase Anda
       bucket: 'cbt-assets'
     };
 
@@ -3211,7 +3211,8 @@
       const me = getCurrentTeacherProfile();
       if (!me) return STATE.master.subjects || [];
       const allowedIds = String(me.SubjectIDs || '').split(',').map(s => s.trim()).filter(Boolean);
-      if (allowedIds.length === 0 || allowedIds.includes('ALL')) return STATE.master.subjects || [];
+      if (allowedIds.includes('ALL')) return STATE.master.subjects || [];
+      if (allowedIds.length === 0) return [];
       return (STATE.master.subjects || []).filter(s => allowedIds.includes(String(s.SubjectID)));
     }
 
@@ -3330,7 +3331,7 @@
       if (cardCls) cardCls.innerHTML = clsFilter.innerHTML;
       const cardEx = document.getElementById('printCardExamSelect');
       if (cardEx) cardEx.innerHTML = '<option value="">-- Tidak menampilkan link --</option>' +
-        STATE.master.exams.map(ex => `<option value="${ex.ExamID}">${escapeHtml(ex.ExamTitle)} (${escapeHtml(ex.ExamDate)})</option>`).join('');
+        visibleExams.map(ex => `<option value="${ex.ExamID}">${escapeHtml(ex.ExamTitle)} (${escapeHtml(ex.ExamDate)})</option>`).join('');
 
       const attCls = document.getElementById('printAttClassSelect');
       if (attCls) attCls.innerHTML = clsFilter.innerHTML;
@@ -3692,7 +3693,9 @@
       const q = (document.getElementById('searchStudentInput').value || '').toLowerCase();
       const clsFilter = document.getElementById('filterStudentClass').value;
 
+      const allowedClassIds = getAllowedClassesForCurrentUser().map(c => String(c.ClassID));
       const list = STATE.master.students.filter(s => {
+        if (!allowedClassIds.includes(String(s.ClassID))) return false;
         if (clsFilter && String(s.ClassID) !== String(clsFilter)) return false;
         return String(s.FullName).toLowerCase().includes(q) ||
                String(s.NIS).toLowerCase().includes(q) ||
@@ -3928,7 +3931,10 @@
           <div class="form-group">
             <label>Tingkat Kelas *</label>
             <select id="mdlBankLevel" class="form-control">
-              ${['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map(l => `<option value="${l}" ${String(b.ClassLevel) === l ? 'selected' : ''}>Kelas ${l}</option>`).join('')}
+              ${(getAllowedGradeLevelsForCurrentUser().length > 0
+                ? getAllowedGradeLevelsForCurrentUser().sort((a, b) => Number(a) - Number(b))
+                : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+              ).map(l => `<option value="${l}" ${String(b.ClassLevel) === l ? 'selected' : ''}>Kelas ${l}</option>`).join('')}
             </select>
           </div>
           <div class="form-group">
@@ -4855,6 +4861,7 @@
 
       const fCls = document.getElementById('filterExamClass') ? document.getElementById('filterExamClass').value : '';
       const filteredExams = (STATE.master.exams || []).filter(ex => {
+        if (!isExamAllowedForCurrentUser(ex)) return false;
         if (!fCls) return true;
         const cids = String(ex.ClassIDs || '').split(',').map(x => x.trim());
         return cids.includes(String(fCls)) || cids.includes('ALL');
@@ -4940,17 +4947,17 @@
 
       const selectedCls = String(ex.ClassIDs || '').split(',').map(s => s.trim()).filter(Boolean);
       window._examModalExcludedSet = new Set(String(ex.ExcludedStudentIDs || '').split(',').map(s => s.trim()).filter(Boolean));
-      const clsChecks = STATE.master.classes.map(c => `
+      const clsChecks = getAllowedClassesForCurrentUser().map(c => `
         <label style="display:inline-flex; align-items:center; gap:6px; margin-right:14px; cursor:pointer;">
           <input type="checkbox" name="exClsChk" value="${c.ClassID}" ${selectedCls.includes(c.ClassID) ? 'checked' : ''} onchange="renderExamParticipantStudentList()">
           ${escapeHtml(c.ClassName)}
         </label>
       `).join('');
 
-      const subjOpts = STATE.master.subjects.map(s =>
+      const subjOpts = getAllowedSubjectsForCurrentUser().map(s =>
         `<option value="${s.SubjectID}" ${String(ex.SubjectID) === String(s.SubjectID) ? 'selected' : ''}>${escapeHtml(s.SubjectName)}</option>`
       ).join('');
-      const bankOpts = STATE.master.banks.map(b =>
+      const bankOpts = (STATE.master.banks || []).filter(isBankAllowedForCurrentUser).map(b =>
         `<option value="${b.BankID}" ${String(ex.BankID) === String(b.BankID) ? 'selected' : ''}>${escapeHtml(b.BankTitle)} (${b.QuestionCount || 0} Soal)</option>`
       ).join('');
 
