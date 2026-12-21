@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CBT Pro v6.0 — — Sistem Ujian Berbasis Komputer</title>
+  <title>CBT Pro v6.0 — SD NEGERI 39 KOTA BIMA — Sistem Ujian Berbasis Komputer</title>
+  <link rel="icon" type="image/jpeg" href="logo-sdn39.jpeg">
   <!-- Google Fonts & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1048,8 +1049,8 @@
       </div>
 
       <div class="login-right-panel">
-        <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
-        <div id="loginSchoolName" class="login-title">CBT PRO NUSANTARA</div>
+        <img id="loginSchoolLogo" src="logo-sdn39.jpeg" alt="Logo Sekolah" class="login-logo">
+        <div id="loginSchoolName" class="login-title">SD NEGERI 39 KOTA BIMA</div>
         <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
         <form id="loginForm" onsubmit="handleLoginSubmit(event)">
@@ -1094,9 +1095,9 @@
     <!-- SIDEBAR GURU -->
     <aside id="teacherSidebar" class="sidebar">
       <div class="sidebar-brand">
-        <img id="sidebarLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo">
+        <img id="sidebarLogo" src="logo-sdn39.jpeg" alt="Logo">
         <div class="sidebar-brand-text">
-          <h2 id="sidebarSchoolName">CBT PRO</h2>
+          <h2 id="sidebarSchoolName">SD NEGERI 39 KOTA BIMA</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
         </div>
       </div>
@@ -1176,7 +1177,7 @@
           <button class="menu-toggle" onclick="toggleMobileSidebar()">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">SD NEGERI 39 KOTA BIMA</div>
           <span class="app-version-pill">v6.0</span>
         </div>
         <div class="topbar-user">
@@ -2313,9 +2314,9 @@
   <div id="studentDashboardView" class="hidden" style="min-height:100vh; background:var(--bg-body);">
     <header class="topbar" style="background:var(--primary-dark); color:#fff; border:none;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
+        <img id="studentTopLogo" src="logo-sdn39.jpeg" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
         <div>
-          <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO SEKOLAH</div>
+          <div id="studentTopSchool" style="font-weight:800; font-size:15px;">SD NEGERI 39 KOTA BIMA</div>
           <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT Pro v6.0</div>
         </div>
       </div>
@@ -3002,8 +3003,8 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
-      const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
+      const name = 'SD NEGERI 39 KOTA BIMA';
+      const logo = 'logo-sdn39.jpeg';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
       document.getElementById('loginSchoolLogo').src = logo;
